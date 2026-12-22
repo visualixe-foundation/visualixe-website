@@ -48,35 +48,55 @@
         <span class="font-semibold text-sm sm:text-base tracking-tight hidden xs:inline sm:inline">Visualixe</span>
       </a>
       <div class="hidden md:flex items-center gap-0.5">
-        <a href="#services" data-nav class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-zinc-400">Services</a>
-        <a href="#published" data-nav class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-zinc-400">Published</a>
-        <a href="#about" data-nav class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-zinc-400">About</a>
-        <a href="#contact" data-nav class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-zinc-400">Contact</a>
+        <a href="#services" data-nav class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-zinc-400" data-i18n="nav_services">Services</a>
+        <a href="#published" data-nav class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-zinc-400" data-i18n="nav_published">Published</a>
+        <a href="#about" data-nav class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-zinc-400" data-i18n="nav_about">About</a>
+        <a href="#contact" data-nav class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-zinc-400" data-i18n="nav_contact">Contact</a>
       </div>
       <div class="flex items-center gap-1 ml-auto md:ml-1 md:pl-2 md:border-l md:border-white/10">
-        <a href="#contact" class="hidden sm:inline-flex px-4 py-1.5 rounded-full bg-[#1034A6] hover:bg-[#00688D] text-white text-sm font-medium transition-colors">Get in Touch</a>
+        <a href="#contact" class="hidden sm:inline-flex px-4 py-1.5 rounded-full bg-[#1034A6] hover:bg-[#00688D] text-white text-sm font-medium transition-colors" data-i18n="cta">Get in Touch</a>
         <button type="button" id="themeToggle" class="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors" aria-label="Toggle theme"><i class="fas fa-moon text-sm" aria-hidden="true"></i></button>
+        <div class="relative" id="langWrap">
+          <button type="button" id="langBtn" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors" aria-label="Change language" aria-expanded="false" aria-haspopup="listbox">
+            <span id="langLabel">EN</span>
+            <i class="fas fa-chevron-down text-[10px] opacity-70" aria-hidden="true"></i>
+          </button>
+          <div id="langMenu" class="hidden absolute right-0 top-full mt-2 min-w-[11rem] rounded-xl border border-white/10 bg-zinc-900/95 backdrop-blur-md shadow-xl py-1.5 z-50" role="listbox">
+            <button type="button" data-lang="en" class="lang-option w-full flex items-center gap-2.5 px-3 py-2 text-sm text-left text-zinc-200 hover:bg-zinc-800 transition-colors" role="option">
+              <span class="text-base leading-none">🇬🇧</span> English
+              <i class="fas fa-check text-xs ml-auto text-[#5B8DEF] lang-check" aria-hidden="true"></i>
+            </button>
+            <button type="button" data-lang="sw" class="lang-option w-full flex items-center gap-2.5 px-3 py-2 text-sm text-left text-zinc-200 hover:bg-zinc-800 transition-colors" role="option">
+              <span class="text-base leading-none">🇹🇿</span> Kiswahili
+              <i class="fas fa-check text-xs ml-auto text-[#5B8DEF] lang-check hidden" aria-hidden="true"></i>
+            </button>
+            <button type="button" data-lang="fr" class="lang-option w-full flex items-center gap-2.5 px-3 py-2 text-sm text-left text-zinc-200 hover:bg-zinc-800 transition-colors" role="option">
+              <span class="text-base leading-none">🇫🇷</span> Français
+              <i class="fas fa-check text-xs ml-auto text-[#5B8DEF] lang-check hidden" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
         <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i class="fas fa-bars text-sm" aria-hidden="true"></i></button>
       </div>
     </nav>
     <div id="mobileMenu" class="hidden absolute top-full left-3 right-3 mt-2 nav-pill rounded-2xl py-3 md:hidden" role="menu">
       <div class="flex flex-col gap-1 px-2">
-        <a href="#services" class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition" role="menuitem">Services</a>
-        <a href="#published" class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition" role="menuitem">Published</a>
-        <a href="#about" class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition" role="menuitem">About</a>
-        <a href="#contact" class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition" role="menuitem">Contact</a>
-        <a href="#contact" class="mt-1 mx-2 px-4 py-2.5 rounded-full bg-[#1034A6] hover:bg-[#00688D] text-white text-sm font-medium text-center transition" role="menuitem">Get in Touch</a>
+        <a href="#services" class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition" role="menuitem" data-i18n="nav_services">Services</a>
+        <a href="#published" class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition" role="menuitem" data-i18n="nav_published">Published</a>
+        <a href="#about" class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition" role="menuitem" data-i18n="nav_about">About</a>
+        <a href="#contact" class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition" role="menuitem" data-i18n="nav_contact">Contact</a>
+        <a href="#contact" class="mt-1 mx-2 px-4 py-2.5 rounded-full bg-[#1034A6] hover:bg-[#00688D] text-white text-sm font-medium text-center transition" role="menuitem" data-i18n="cta">Get in Touch</a>
       </div>
     </div>
   </header>
   <section class="hero-bg min-h-screen flex items-center pt-28">
     <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
       <div class="space-y-8">
-        <h1 class="text-5xl md:text-7xl font-bold leading-tight">Apps & Websites<br>that solve <span class="text-[#5B8DEF]">real problems</span></h1>
-        <p class="text-xl text-zinc-400 max-w-lg">We build practical digital solutions that simplify daily life, education, productivity, and collaboration.</p>
+        <h1 class="text-5xl md:text-7xl font-bold leading-tight" data-i18n-html="hero_title">Apps & Websites<br>that solve <span class="text-[#5B8DEF]">real problems</span></h1>
+        <p class="text-xl text-zinc-400 max-w-lg" data-i18n="hero_sub">We build practical digital solutions that simplify daily life, education, productivity, and collaboration.</p>
         <div class="flex flex-wrap gap-4">
-          <a href="#published" class="bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-zinc-200 transition">View Published Work</a>
-          <a href="mailto:visualixefoundation@gmail.com" class="border border-[#E63946] text-[#E63946] px-8 py-4 rounded-full font-semibold text-lg hover:bg-[#E63946] hover:text-white transition">Email Me</a>
+          <a href="#published" class="bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-zinc-200 transition" data-i18n="hero_cta1">View Published Work</a>
+          <a href="mailto:visualixefoundation@gmail.com" class="border border-[#E63946] text-[#E63946] px-8 py-4 rounded-full font-semibold text-lg hover:bg-[#E63946] hover:text-white transition" data-i18n="hero_cta2">Email Me</a>
         </div>
       </div>
       <div class="flex justify-center">
@@ -86,7 +106,7 @@
   </section>
   <section id="services" class="py-24 bg-zinc-900">
     <div class="max-w-7xl mx-auto px-6">
-      <h2 class="text-4xl font-bold text-center mb-4">Our Services</h2>
+      <h2 class="text-4xl font-bold text-center mb-4" data-i18n="services_title">Our Services</h2>
       <p class="text-center text-zinc-400 mb-16 max-w-2xl mx-auto">From idea to a working product — we help you every step of the way.</p>
       <div class="grid md:grid-cols-3 gap-8">
         <div class="bg-zinc-800 rounded-3xl p-8 card-hover text-center"><i class="fas fa-mobile-alt text-5xl text-[#5B8DEF] mb-6" aria-hidden="true"></i><h3 class="text-2xl font-semibold mb-3">Mobile & Web Apps</h3><p class="text-zinc-400">Custom applications tailored to solve specific real-world problems.</p></div>
@@ -97,7 +117,7 @@
   </section>
   <section class="py-20 bg-zinc-950" aria-labelledby="tech-heading">
     <div class="max-w-7xl mx-auto px-6">
-      <h2 id="tech-heading" class="text-4xl font-bold text-center mb-12">Tech We Use</h2>
+      <h2 id="tech-heading" class="text-4xl font-bold text-center mb-12" data-i18n="tech_title">Tech We Use</h2>
       <div class="grid grid-cols-3 md:grid-cols-5 gap-8 text-center">
         <div class="flex flex-col items-center gap-3"><i class="fab fa-react text-5xl text-[#5B8DEF]" aria-hidden="true"></i><span class="font-medium">React / Next.js</span></div>
         <div class="flex flex-col items-center gap-3"><span class="text-5xl font-bold text-blue-400" aria-hidden="true">TS</span><span class="font-medium">TypeScript</span></div>
@@ -109,7 +129,7 @@
   </section>
   <section id="published" class="py-24 bg-zinc-900">
     <div class="max-w-7xl mx-auto px-6">
-      <h2 class="text-4xl font-bold text-center mb-4">Published Projects</h2>
+      <h2 class="text-4xl font-bold text-center mb-4" data-i18n="published_title">Published Projects</h2>
       <p class="text-center text-zinc-400 mb-16 max-w-2xl mx-auto">Live projects already making an impact.</p>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
         <article class="bg-zinc-800 rounded-3xl overflow-hidden card-hover flex flex-col"><div class="p-6 flex flex-col flex-grow"><p class="text-emerald-400 text-xs font-semibold tracking-wider uppercase mb-2">Environmental</p><h3 class="text-xl font-semibold mb-2">Kijani Pulse Foundation</h3><p class="text-zinc-400 text-sm flex-grow mb-5">Student-led environmental movement at St. Joseph Boys Science High School, Kilimanjaro.</p><a href="https://kijanipulse-foundation.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-[#1034A6] hover:bg-[#00688D] text-white font-semibold py-2.5 rounded-xl transition">Visit site →</a></div></article>
@@ -125,7 +145,7 @@
   </section>
   <section id="stalled" class="py-24 bg-zinc-950">
     <div class="max-w-7xl mx-auto px-6">
-      <h2 class="text-4xl font-bold text-center mb-4">Stalled</h2>
+      <h2 class="text-4xl font-bold text-center mb-4" data-i18n="stalled_title">Stalled</h2>
       <p class="text-center text-zinc-400 mb-16 max-w-2xl mx-auto">Projects with development currently paused.</p>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
         <article class="bg-zinc-900 rounded-3xl overflow-hidden border border-zinc-800 card-hover flex flex-col"><div class="p-6 flex flex-col flex-grow"><div class="flex items-center justify-between mb-2"><p class="text-lime-400 text-xs font-semibold tracking-wider uppercase">Sports</p><span class="text-[10px] font-semibold tracking-wider uppercase bg-amber-500/20 text-amber-300 px-2 py-1 rounded-full">Stalled</span></div><h3 class="text-xl font-semibold mb-2">PitchPulse</h3><p class="text-zinc-400 text-sm flex-grow mb-5">Live football matchday hub for UEFA Champions League and Nations League — fixtures, scores, results & tables.</p><a href="https://pitchpulse-theta.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full border border-zinc-600 hover:border-zinc-400 text-white font-semibold py-2.5 rounded-xl transition">Preview →</a></div></article>
@@ -138,9 +158,9 @@
   <section id="about" class="py-24 bg-zinc-950">
     <div class="max-w-4xl mx-auto px-6">
       <div class="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-8 md:p-12 text-center">
-        <h2 class="text-4xl md:text-5xl font-bold mb-6">About</h2>
-        <p class="text-zinc-200 text-lg md:text-xl mb-6">Hi, I&rsquo;m <strong>Roque</strong> — founder of Visualixe Foundation. Based in Tanzania, I build practical digital tools that solve real problems in education, productivity, and daily life.</p>
-        <p class="text-zinc-400 text-base md:text-lg mb-8">From student resources to curated directories and personal tools, every project is designed to be useful, fast, and accessible.</p>
+        <h2 class="text-4xl md:text-5xl font-bold mb-6" data-i18n="about_title">About</h2>
+        <p class="text-zinc-200 text-lg md:text-xl mb-6" data-i18n-html="about_p1">Hi, I&rsquo;m <strong>Roque</strong> — founder of Visualixe Foundation. Based in Tanzania, I build practical digital tools that solve real problems in education, productivity, and daily life.</p>
+        <p class="text-zinc-400 text-base md:text-lg mb-8" data-i18n="about_p2">From student resources to curated directories and personal tools, every project is designed to be useful, fast, and accessible.</p>
         <div class="grid sm:grid-cols-3 gap-4 text-left">
           <div class="rounded-2xl bg-zinc-800/80 p-5"><p class="text-[#5B8DEF] font-semibold mb-1">Practical</p><p class="text-zinc-400 text-sm">Tools people actually use day to day.</p></div>
           <div class="rounded-2xl bg-zinc-800/80 p-5"><p class="text-[#5B8DEF] font-semibold mb-1">Fast</p><p class="text-zinc-400 text-sm">Lightweight sites that load quickly.</p></div>
@@ -151,14 +171,14 @@
   </section>
   <section id="contact" class="py-24 bg-zinc-900">
     <div class="max-w-3xl mx-auto px-6 text-center">
-      <h2 class="text-4xl font-bold mb-4">Get in Touch</h2>
-      <p class="text-zinc-400 mb-10">Have an idea, collaboration, or question? Reach out.</p>
+      <h2 class="text-4xl font-bold mb-4" data-i18n="contact_title">Get in Touch</h2>
+      <p class="text-zinc-400 mb-10" data-i18n="contact_sub">Have an idea, collaboration, or question? Reach out.</p>
       <div class="flex flex-wrap items-center justify-center gap-4">
         <a href="https://github.com/visualixe-foundation" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-[#1034A6] hover:bg-[#00688D] px-8 py-4 rounded-full font-semibold text-lg transition">
           <i class="fab fa-github" aria-hidden="true"></i>
           GitHub
         </a>
-        <a href="https://www.linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-[#1034A6] hover:bg-[#00688D] px-8 py-4 rounded-full font-semibold text-lg transition">
+        <a href="https://www.linkedin.com/in/roque-desouza/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-[#1034A6] hover:bg-[#00688D] px-8 py-4 rounded-full font-semibold text-lg transition">
           <i class="fab fa-linkedin-in" aria-hidden="true"></i>
           LinkedIn
         </a>
@@ -237,6 +257,92 @@
       installBtn.classList.remove('flex');
       deferredPrompt = null;
     });
+
+    const translations = {
+      en: {
+        langLabel: 'EN',
+        nav_services: 'Services', nav_published: 'Published', nav_about: 'About', nav_contact: 'Contact', cta: 'Get in Touch',
+        hero_title: 'Apps & Websites<br>that solve <span class="text-[#5B8DEF]">real problems</span>',
+        hero_sub: 'We build practical digital solutions that simplify daily life, education, productivity, and collaboration.',
+        hero_cta1: 'View Published Work', hero_cta2: 'Email Me',
+        services_title: 'Our Services', tech_title: 'Tech We Use', published_title: 'Published Projects', stalled_title: 'Stalled',
+        about_title: 'About',
+        about_p1: 'Hi, I&rsquo;m <strong>Roque</strong> — founder of Visualixe Foundation. Based in Tanzania, I build practical digital tools that solve real problems in education, productivity, and daily life.',
+        about_p2: 'From student resources to curated directories and personal tools, every project is designed to be useful, fast, and accessible.',
+        contact_title: 'Get in Touch', contact_sub: 'Have an idea, collaboration, or question? Reach out.'
+      },
+      sw: {
+        langLabel: 'SW',
+        nav_services: 'Huduma', nav_published: 'Miradi', nav_about: 'Kuhusu', nav_contact: 'Mawasiliano', cta: 'Wasiliana',
+        hero_title: 'Programu na Tovuti<br>zinazotatua <span class="text-[#5B8DEF]">matatizo halisi</span>',
+        hero_sub: 'Tunajenga suluhisho za kidijitali zinazorahisisha maisha ya kila siku, elimu, uzalishaji, na ushirikiano.',
+        hero_cta1: 'Tazama Miradi', hero_cta2: 'Tuma Barua',
+        services_title: 'Huduma Zetu', tech_title: 'Teknolojia Tunazotumia', published_title: 'Miradi Iliyochapishwa', stalled_title: 'Imesimama',
+        about_title: 'Kuhusu',
+        about_p1: 'Habari, mimi ni <strong>Roque</strong> — mwanzilishi wa Visualixe Foundation. Nipo Tanzania, najenga zana za kidijitali zinazotatua matatizo halisi katika elimu, uzalishaji, na maisha ya kila siku.',
+        about_p2: 'Kutoka rasilimali za wanafunzi hadi orodha zilizochaguliwa na zana za kibinafsi, kila mradi umeundwa kuwa muhimu, wa haraka, na unaopatikana.',
+        contact_title: 'Wasiliana Nasi', contact_sub: 'Una wazo, ushirikiano, au swali? Wasiliana nasi.'
+      },
+      fr: {
+        langLabel: 'FR',
+        nav_services: 'Services', nav_published: 'Projets', nav_about: 'À propos', nav_contact: 'Contact', cta: 'Contactez-nous',
+        hero_title: 'Apps & Sites web<br>qui résolvent de <span class="text-[#5B8DEF]">vrais problèmes</span>',
+        hero_sub: 'Nous construisons des solutions numériques pratiques qui simplifient la vie quotidienne, l&rsquo;éducation, la productivité et la collaboration.',
+        hero_cta1: 'Voir les projets', hero_cta2: 'M&rsquo;écrire',
+        services_title: 'Nos services', tech_title: 'Technologies', published_title: 'Projets publiés', stalled_title: 'En pause',
+        about_title: 'À propos',
+        about_p1: 'Bonjour, je suis <strong>Roque</strong> — fondateur de Visualixe Foundation. Basé en Tanzanie, je construis des outils numériques pratiques qui résolvent de vrais problèmes en éducation, productivité et vie quotidienne.',
+        about_p2: 'Des ressources étudiantes aux annuaires et outils personnels, chaque projet est conçu pour être utile, rapide et accessible.',
+        contact_title: 'Contactez-nous', contact_sub: 'Une idée, une collaboration ou une question ? Écrivez-nous.'
+      }
+    };
+
+    function applyLang(lang) {
+      const t = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+      const label = document.getElementById('langLabel');
+      if (label) label.textContent = t.langLabel;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] != null) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (t[key] != null) el.innerHTML = t[key];
+      });
+      document.querySelectorAll('.lang-option').forEach(btn => {
+        const check = btn.querySelector('.lang-check');
+        if (check) check.classList.toggle('hidden', btn.getAttribute('data-lang') !== lang);
+      });
+      try { localStorage.setItem('vx-lang', lang); } catch (_) {}
+    }
+
+    const langBtn = document.getElementById('langBtn');
+    const langMenu = document.getElementById('langMenu');
+    if (langBtn && langMenu) {
+      langBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = langMenu.classList.toggle('hidden') === false;
+        langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      langMenu.querySelectorAll('.lang-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyLang(btn.getAttribute('data-lang'));
+          langMenu.classList.add('hidden');
+          langBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!document.getElementById('langWrap').contains(e.target)) {
+          langMenu.classList.add('hidden');
+          langBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    let savedLang = 'en';
+    try { savedLang = localStorage.getItem('vx-lang') || 'en'; } catch (_) {}
+    applyLang(savedLang);
   </script>
 </body>
 </html>
