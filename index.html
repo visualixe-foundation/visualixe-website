@@ -36,6 +36,8 @@
     .nav-link { transition: all 0.2s ease; }
     .nav-link.active { background: rgba(63, 63, 70, 0.9); color: #fff; }
     .nav-link:not(.active):hover { background: rgba(39, 39, 42, 0.8); color: #fff; }
+    section[id] { scroll-margin-top: 5.5rem; }
+    html { scroll-behavior: smooth; }
   </style>
 </head>
 <body class="bg-zinc-950 text-white font-sans antialiased">
@@ -204,13 +206,44 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.querySelector('i').className = open ? 'fas fa-times text-sm' : 'fas fa-bars text-sm';
     });
-    menu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        menu.classList.add('hidden');
-        btn.setAttribute('aria-expanded', 'false');
-        btn.querySelector('i').className = 'fas fa-bars text-sm';
+
+    function closeMobileMenu() {
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.querySelector('i').className = 'fas fa-bars text-sm';
+    }
+
+    function scrollToSection(hash) {
+      if (!hash || hash === '#') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const id = hash.replace('#', '');
+      const el = document.getElementById(id);
+      if (!el) return;
+      const navOffset = 88;
+      const top = el.getBoundingClientRect().top + window.scrollY - navOffset;
+      window.scrollTo({ top, behavior: 'smooth' });
+      try { history.replaceState(null, '', hash); } catch (_) {}
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') {
+          e.preventDefault();
+          scrollToSection('#');
+          closeMobileMenu();
+          return;
+        }
+        if (document.getElementById(href.slice(1))) {
+          e.preventDefault();
+          scrollToSection(href);
+          closeMobileMenu();
+        }
       });
     });
+
     const sections = ['services', 'published', 'about', 'contact'];
     const navLinks = document.querySelectorAll('[data-nav]');
     function updateActiveNav() {
@@ -228,6 +261,11 @@
     }
     window.addEventListener('scroll', updateActiveNav, { passive: true });
     updateActiveNav();
+
+    if (location.hash) {
+      requestAnimationFrame(() => scrollToSection(location.hash));
+    }
+
     const themeToggle = document.getElementById('themeToggle');
     if (themeToggle) {
       themeToggle.addEventListener('click', () => {
