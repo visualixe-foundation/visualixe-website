@@ -1,0 +1,17 @@
+{
+  "name": "Visualixe Foundation",
+  "short_name": "Visualixe",
+  "description": "Practical apps and websites that solve real problems.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#0a1628",
+  "icons": [
+    {
+      "src": "visualixe.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
