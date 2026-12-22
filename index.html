@@ -36,20 +36,27 @@
     .nav-link { transition: all 0.2s ease; }
     .nav-link.active { background: rgba(63, 63, 70, 0.9); color: #fff; }
     .nav-link:not(.active):hover { background: rgba(39, 39, 42, 0.8); color: #fff; }
-    section[id] { scroll-margin-top: 5.5rem; }
-    html { scroll-behavior: smooth; }
+    .page { display: none; min-height: 100vh; padding-top: 5.5rem; animation: pageIn 0.28s ease; }
+    .page.page-active { display: block; }
+    .page-related { display: none; padding-top: 1rem; animation: pageIn 0.28s ease; }
+    .page-related.page-active { display: block; }
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body class="bg-zinc-950 text-white font-sans antialiased">
   <header class="fixed top-4 left-0 right-0 z-50 flex justify-center px-3 sm:px-4">
     <nav class="nav-pill flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 rounded-full max-w-4xl w-full sm:w-auto" role="navigation" aria-label="Main">
-      <a href="#" class="flex items-center gap-2 pl-1 pr-2 sm:pr-3 shrink-0 group">
+      <a href="#home" class="flex items-center gap-2 pl-1 pr-2 sm:pr-3 shrink-0 group">
         <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-zinc-800 ring-1 ring-white/10 flex items-center justify-center shrink-0">
           <img src="visualixe.png" alt="Visualixe" class="w-full h-full object-cover logo-glow" width="36" height="36">
         </div>
         <span class="font-semibold text-sm sm:text-base tracking-tight hidden xs:inline sm:inline">Visualixe</span>
       </a>
       <div class="hidden md:flex items-center gap-0.5">
+        <a href="#home" data-nav class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-zinc-400" data-i18n="nav_home">Home</a>
         <a href="#services" data-nav class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-zinc-400" data-i18n="nav_services">Services</a>
         <a href="#published" data-nav class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-zinc-400" data-i18n="nav_published">Published</a>
         <a href="#about" data-nav class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-zinc-400" data-i18n="nav_about">About</a>
@@ -83,6 +90,7 @@
     </nav>
     <div id="mobileMenu" class="hidden absolute top-full left-3 right-3 mt-2 nav-pill rounded-2xl py-3 md:hidden" role="menu">
       <div class="flex flex-col gap-1 px-2">
+        <a href="#home" class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition" role="menuitem" data-i18n="nav_home">Home</a>
         <a href="#services" class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition" role="menuitem" data-i18n="nav_services">Services</a>
         <a href="#published" class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition" role="menuitem" data-i18n="nav_published">Published</a>
         <a href="#about" class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white transition" role="menuitem" data-i18n="nav_about">About</a>
@@ -91,8 +99,8 @@
       </div>
     </div>
   </header>
-  <section class="hero-bg min-h-screen flex items-center pt-28">
-    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+  <section id="home" class="page page-active hero-bg flex items-center">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center py-16">
       <div class="space-y-8">
         <h1 class="text-5xl md:text-7xl font-bold leading-tight" data-i18n-html="hero_title">Apps & Websites<br>that solve <span class="text-[#5B8DEF]">real problems</span></h1>
         <p class="text-xl text-zinc-400 max-w-lg" data-i18n="hero_sub">We build practical digital solutions that simplify daily life, education, productivity, and collaboration.</p>
@@ -106,7 +114,7 @@
       </div>
     </div>
   </section>
-  <section id="services" class="py-24 bg-zinc-900">
+  <section id="services" class="page py-24 bg-zinc-900">
     <div class="max-w-7xl mx-auto px-6">
       <h2 class="text-4xl font-bold text-center mb-4" data-i18n="services_title">Our Services</h2>
       <p class="text-center text-zinc-400 mb-16 max-w-2xl mx-auto">From idea to a working product — we help you every step of the way.</p>
@@ -117,7 +125,7 @@
       </div>
     </div>
   </section>
-  <section class="py-20 bg-zinc-950" aria-labelledby="tech-heading">
+  <section id="tech" class="page-related py-20 bg-zinc-950" aria-labelledby="tech-heading" data-with-page="services">
     <div class="max-w-7xl mx-auto px-6">
       <h2 id="tech-heading" class="text-4xl font-bold text-center mb-12" data-i18n="tech_title">Tech We Use</h2>
       <div class="grid grid-cols-3 md:grid-cols-5 gap-8 text-center">
@@ -129,7 +137,7 @@
       </div>
     </div>
   </section>
-  <section id="published" class="py-24 bg-zinc-900">
+  <section id="published" class="page py-24 bg-zinc-900">
     <div class="max-w-7xl mx-auto px-6">
       <h2 class="text-4xl font-bold text-center mb-4" data-i18n="published_title">Published Projects</h2>
       <p class="text-center text-zinc-400 mb-16 max-w-2xl mx-auto">Live projects already making an impact.</p>
@@ -145,7 +153,7 @@
       </div>
     </div>
   </section>
-  <section id="stalled" class="py-24 bg-gradient-to-b from-zinc-950 via-amber-950/10 to-zinc-950">
+  <section id="stalled" class="page-related py-24 bg-gradient-to-b from-zinc-950 via-amber-950/10 to-zinc-950" data-with-page="published">
     <div class="max-w-7xl mx-auto px-6">
       <h2 class="text-4xl font-bold text-center mb-4" data-i18n="stalled_title">Stalled</h2>
       <p class="text-center text-zinc-400 mb-16 max-w-2xl mx-auto">Projects with development currently paused — still worth a look.</p>
@@ -157,7 +165,7 @@
       </div>
     </div>
   </section>
-  <section id="about" class="py-24 bg-zinc-950">
+  <section id="about" class="page py-24 bg-zinc-950">
     <div class="max-w-4xl mx-auto px-6">
       <div class="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-8 md:p-12 text-center">
         <h2 class="text-4xl md:text-5xl font-bold mb-6" data-i18n="about_title">About</h2>
@@ -171,7 +179,7 @@
       </div>
     </div>
   </section>
-  <section id="contact" class="py-24 bg-zinc-900">
+  <section id="contact" class="page py-24 bg-zinc-900">
     <div class="max-w-3xl mx-auto px-6 text-center">
       <h2 class="text-4xl font-bold mb-4" data-i18n="contact_title">Get in Touch</h2>
       <p class="text-zinc-400 mb-10" data-i18n="contact_sub">Have an idea, collaboration, or question? Reach out.</p>
@@ -213,58 +221,48 @@
       btn.querySelector('i').className = 'fas fa-bars text-sm';
     }
 
-    function scrollToSection(hash) {
-      if (!hash || hash === '#') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      const id = hash.replace('#', '');
-      const el = document.getElementById(id);
-      if (!el) return;
-      const navOffset = 88;
-      const top = el.getBoundingClientRect().top + window.scrollY - navOffset;
-      window.scrollTo({ top, behavior: 'smooth' });
-      try { history.replaceState(null, '', hash); } catch (_) {}
+    const pages = ['home', 'services', 'published', 'about', 'contact'];
+    const navLinks = document.querySelectorAll('[data-nav]');
+
+    function showPage(id) {
+      if (!id || id === '#') id = 'home';
+      id = id.replace('#', '');
+      if (!pages.includes(id)) id = 'home';
+
+      document.querySelectorAll('.page, .page-related').forEach(el => {
+        el.classList.remove('page-active');
+      });
+
+      const main = document.getElementById(id);
+      if (main) main.classList.add('page-active');
+
+      document.querySelectorAll('.page-related[data-with-page="' + id + '"]').forEach(el => {
+        el.classList.add('page-active');
+      });
+
+      navLinks.forEach(link => {
+        const href = (link.getAttribute('href') || '').replace('#', '');
+        link.classList.toggle('active', href === id);
+      });
+
+      window.scrollTo(0, 0);
+      try { history.replaceState(null, '', id === 'home' ? '#' : '#' + id); } catch (_) {}
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', (e) => {
-        const href = a.getAttribute('href');
-        if (!href || href === '#') {
+        const href = a.getAttribute('href') || '';
+        const id = href === '#' ? 'home' : href.slice(1);
+        if (pages.includes(id) || href === '#') {
           e.preventDefault();
-          scrollToSection('#');
-          closeMobileMenu();
-          return;
-        }
-        if (document.getElementById(href.slice(1))) {
-          e.preventDefault();
-          scrollToSection(href);
+          showPage(id);
           closeMobileMenu();
         }
       });
     });
 
-    const sections = ['services', 'published', 'about', 'contact'];
-    const navLinks = document.querySelectorAll('[data-nav]');
-    function updateActiveNav() {
-      const scrollY = window.scrollY + 120;
-      let current = '';
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollY) current = id;
-      }
-      navLinks.forEach(link => {
-        const href = link.getAttribute('href') || '';
-        if (href === '#' + current) link.classList.add('active');
-        else link.classList.remove('active');
-      });
-    }
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    updateActiveNav();
-
-    if (location.hash) {
-      requestAnimationFrame(() => scrollToSection(location.hash));
-    }
+    const initial = (location.hash || '#home').replace('#', '');
+    showPage(pages.includes(initial) ? initial : 'home');
 
     const themeToggle = document.getElementById('themeToggle');
     if (themeToggle) {
@@ -300,7 +298,7 @@
     const translations = {
       en: {
         langLabel: 'EN',
-        nav_services: 'Services', nav_published: 'Published', nav_about: 'About', nav_contact: 'Contact', cta: 'Get in Touch',
+        nav_home: 'Home', nav_services: 'Services', nav_published: 'Published', nav_about: 'About', nav_contact: 'Contact', cta: 'Get in Touch',
         hero_title: 'Apps & Websites<br>that solve <span class="text-[#5B8DEF]">real problems</span>',
         hero_sub: 'We build practical digital solutions that simplify daily life, education, productivity, and collaboration.',
         hero_cta1: 'View Published Work', hero_cta2: 'Email Me',
@@ -312,7 +310,7 @@
       },
       sw: {
         langLabel: 'SW',
-        nav_services: 'Huduma', nav_published: 'Miradi', nav_about: 'Kuhusu', nav_contact: 'Mawasiliano', cta: 'Wasiliana',
+        nav_home: 'Nyumbani', nav_services: 'Huduma', nav_published: 'Miradi', nav_about: 'Kuhusu', nav_contact: 'Mawasiliano', cta: 'Wasiliana',
         hero_title: 'Programu na Tovuti<br>zinazotatua <span class="text-[#5B8DEF]">matatizo halisi</span>',
         hero_sub: 'Tunajenga suluhisho za kidijitali zinazorahisisha maisha ya kila siku, elimu, uzalishaji, na ushirikiano.',
         hero_cta1: 'Tazama Miradi', hero_cta2: 'Tuma Barua',
@@ -324,7 +322,7 @@
       },
       fr: {
         langLabel: 'FR',
-        nav_services: 'Services', nav_published: 'Projets', nav_about: 'À propos', nav_contact: 'Contact', cta: 'Contactez-nous',
+        nav_home: 'Accueil', nav_services: 'Services', nav_published: 'Projets', nav_about: 'À propos', nav_contact: 'Contact', cta: 'Contactez-nous',
         hero_title: 'Apps & Sites web<br>qui résolvent de <span class="text-[#5B8DEF]">vrais problèmes</span>',
         hero_sub: 'Nous construisons des solutions numériques pratiques qui simplifient la vie quotidienne, l&rsquo;éducation, la productivité et la collaboration.',
         hero_cta1: 'Voir les projets', hero_cta2: 'M&rsquo;écrire',
