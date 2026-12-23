@@ -36,30 +36,8 @@
     .nav-link { transition: all 0.2s ease; }
     .nav-link.active { background: rgba(63, 63, 70, 0.9); color: #fff; }
     .nav-link:not(.active):hover { background: rgba(39, 39, 42, 0.8); color: #fff; }
-    .page,
-    .page-related {
-      display: none !important;
-      min-height: 100vh;
-      padding-top: 5.5rem;
-    }
-    .page.page-active {
-      display: block !important;
-      animation: pageIn 0.28s ease;
-    }
-    #home.page.page-active {
-      display: flex !important;
-      align-items: center;
-    }
-    .page-related.page-active {
-      display: block !important;
-      min-height: auto;
-      padding-top: 1rem;
-      animation: pageIn 0.28s ease;
-    }
-    @keyframes pageIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    section[id] { scroll-margin-top: 5.5rem; }
+    html { scroll-behavior: smooth; }
   </style>
 </head>
 <body class="bg-zinc-950 text-white font-sans antialiased">
@@ -115,8 +93,8 @@
       </div>
     </div>
   </header>
-  <section id="home" class="page page-active hero-bg">
-    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center py-16">
+  <section id="home" class="hero-bg min-h-screen flex items-center pt-28">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
       <div class="space-y-8">
         <h1 class="text-5xl md:text-7xl font-bold leading-tight" data-i18n-html="hero_title">Apps & Websites<br>that solve <span class="text-[#5B8DEF]">real problems</span></h1>
         <p class="text-xl text-zinc-400 max-w-lg" data-i18n="hero_sub">We build practical digital solutions that simplify daily life, education, productivity, and collaboration.</p>
@@ -130,7 +108,7 @@
       </div>
     </div>
   </section>
-  <section id="services" class="page py-24 bg-zinc-900">
+  <section id="services" class="py-24 bg-zinc-900">
     <div class="max-w-7xl mx-auto px-6">
       <h2 class="text-4xl font-bold text-center mb-4" data-i18n="services_title">Our Services</h2>
       <p class="text-center text-zinc-400 mb-16 max-w-2xl mx-auto">From idea to a working product — we help you every step of the way.</p>
@@ -141,7 +119,7 @@
       </div>
     </div>
   </section>
-  <section id="tech" class="page-related py-20 bg-zinc-950" aria-labelledby="tech-heading" data-with-page="services">
+  <section id="tech" class="py-20 bg-zinc-950" aria-labelledby="tech-heading">
     <div class="max-w-7xl mx-auto px-6">
       <h2 id="tech-heading" class="text-4xl font-bold text-center mb-12" data-i18n="tech_title">Tech We Use</h2>
       <div class="grid grid-cols-3 md:grid-cols-5 gap-8 text-center">
@@ -153,7 +131,7 @@
       </div>
     </div>
   </section>
-  <section id="published" class="page py-24 bg-zinc-900">
+  <section id="published" class="py-24 bg-zinc-900">
     <div class="max-w-7xl mx-auto px-6">
       <h2 class="text-4xl font-bold text-center mb-4" data-i18n="published_title">Published Projects</h2>
       <p class="text-center text-zinc-400 mb-16 max-w-2xl mx-auto">Live projects already making an impact.</p>
@@ -169,19 +147,18 @@
       </div>
     </div>
   </section>
-  <section id="stalled" class="page-related py-24 bg-gradient-to-b from-zinc-950 via-amber-950/10 to-zinc-950" data-with-page="published">
+  <section id="stalled" class="py-24 bg-gradient-to-b from-zinc-950 via-amber-950/10 to-zinc-950">
     <div class="max-w-7xl mx-auto px-6">
       <h2 class="text-4xl font-bold text-center mb-4" data-i18n="stalled_title">Stalled</h2>
       <p class="text-center text-zinc-400 mb-16 max-w-2xl mx-auto">Projects with development currently paused — still worth a look.</p>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
         <article class="bg-zinc-900/90 rounded-3xl overflow-hidden border border-amber-500/20 card-hover flex flex-col shadow-lg shadow-amber-950/20"><div class="p-6 flex flex-col flex-grow"><div class="flex items-center justify-between mb-2"><p class="text-lime-400 text-xs font-semibold tracking-wider uppercase">Sports</p><span class="text-[10px] font-semibold tracking-wider uppercase bg-amber-500/25 text-amber-300 px-2.5 py-1 rounded-full border border-amber-500/30">Stalled</span></div><h3 class="text-xl font-semibold mb-2">PitchPulse</h3><p class="text-zinc-300 text-sm flex-grow mb-5">Live football matchday hub for UEFA Champions League and Nations League — fixtures, scores, results & tables.</p><a href="https://pitchpulse-theta.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 font-semibold py-2.5 rounded-xl transition">Preview →</a></div></article>
-        <article class="bg-zinc-900/90 rounded-3xl overflow-hidden border border-amber-500/20 card-hover flex flex-col shadow-lg shadow-amber-950/20"><div class="p-6 flex flex-col flex-grow"><div class="flex items-center justify-between mb-2"><p class="text-yellow-400 text-xs font-semibold tracking-wider uppercase">Tools</p><span class="text-[10px] font-semibold tracking-wider uppercase bg-amber-500/25 text-amber-300 px-2.5 py-1 rounded-full border border-amber-500/30">Stalled</span></div><h3 class="text-xl font-semibold mb-2">Manifest</h3><p class="text-zinc-300 text-sm flex-grow mb-5">Catalog any YouTube playlist into a clean, downloadable list of titles and channels. Development currently stalled.</p><a href="https://playlist-manifest.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 font-semibold py-2.5 rounded-xl transition">Preview →</a></div></article>
         <article class="bg-zinc-900/90 rounded-3xl overflow-hidden border border-amber-500/20 card-hover flex flex-col shadow-lg shadow-amber-950/20"><div class="p-6 flex flex-col flex-grow"><div class="flex items-center justify-between mb-2"><p class="text-pink-400 text-xs font-semibold tracking-wider uppercase">Fashion</p><span class="text-[10px] font-semibold tracking-wider uppercase bg-amber-500/25 text-amber-300 px-2.5 py-1 rounded-full border border-amber-500/30">Stalled</span></div><h3 class="text-xl font-semibold mb-2">Fit Finds</h3><p class="text-zinc-300 text-sm flex-grow mb-5">Curated fashion Instagram accounts and shops in one place. Development currently stalled.</p><a href="https://fit-finds.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 font-semibold py-2.5 rounded-xl transition">Preview →</a></div></article>
         <article class="bg-zinc-900/90 rounded-3xl overflow-hidden border border-amber-500/20 card-hover flex flex-col shadow-lg shadow-amber-950/20"><div class="p-6 flex flex-col flex-grow"><div class="flex items-center justify-between mb-2"><p class="text-orange-400 text-xs font-semibold tracking-wider uppercase">Books</p><span class="text-[10px] font-semibold tracking-wider uppercase bg-amber-500/25 text-amber-300 px-2.5 py-1 rounded-full border border-amber-500/30">Stalled</span></div><h3 class="text-xl font-semibold mb-2">Initial Read</h3><p class="text-zinc-300 text-sm flex-grow mb-5">A personal collection of books worth reading at least once. Development currently stalled.</p><a href="https://initial-read.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 font-semibold py-2.5 rounded-xl transition">Preview →</a></div></article>
       </div>
     </div>
   </section>
-  <section id="about" class="page py-24 bg-zinc-950">
+  <section id="about" class="py-24 bg-zinc-950">
     <div class="max-w-4xl mx-auto px-6">
       <div class="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-8 md:p-12 text-center">
         <h2 class="text-4xl md:text-5xl font-bold mb-6" data-i18n="about_title">About</h2>
@@ -195,7 +172,7 @@
       </div>
     </div>
   </section>
-  <section id="contact" class="page py-24 bg-zinc-900">
+  <section id="contact" class="py-24 bg-zinc-900">
     <div class="max-w-3xl mx-auto px-6 text-center">
       <h2 class="text-4xl font-bold mb-4" data-i18n="contact_title">Get in Touch</h2>
       <p class="text-zinc-400 mb-10" data-i18n="contact_sub">Have an idea, collaboration, or question? Reach out.</p>
@@ -237,48 +214,58 @@
       btn.querySelector('i').className = 'fas fa-bars text-sm';
     }
 
-    const pages = ['home', 'services', 'published', 'about', 'contact'];
-    const navLinks = document.querySelectorAll('[data-nav]');
-
-    function showPage(id) {
-      if (!id || id === '#') id = 'home';
-      id = id.replace('#', '');
-      if (!pages.includes(id)) id = 'home';
-
-      document.querySelectorAll('.page, .page-related').forEach(el => {
-        el.classList.remove('page-active');
-      });
-
-      const main = document.getElementById(id);
-      if (main) main.classList.add('page-active');
-
-      document.querySelectorAll('.page-related[data-with-page="' + id + '"]').forEach(el => {
-        el.classList.add('page-active');
-      });
-
-      navLinks.forEach(link => {
-        const href = (link.getAttribute('href') || '').replace('#', '');
-        link.classList.toggle('active', href === id);
-      });
-
-      window.scrollTo(0, 0);
-      try { history.replaceState(null, '', id === 'home' ? '#' : '#' + id); } catch (_) {}
+    function scrollToSection(hash) {
+      if (!hash || hash === '#' || hash === '#home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        try { history.replaceState(null, '', '#'); } catch (_) {}
+        return;
+      }
+      const id = hash.replace('#', '');
+      const el = document.getElementById(id);
+      if (!el) return;
+      const navOffset = 88;
+      const top = el.getBoundingClientRect().top + window.scrollY - navOffset;
+      window.scrollTo({ top, behavior: 'smooth' });
+      try { history.replaceState(null, '', hash); } catch (_) {}
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', (e) => {
         const href = a.getAttribute('href') || '';
-        const id = href === '#' ? 'home' : href.slice(1);
-        if (pages.includes(id) || href === '#') {
+        if (!href || href === '#' || href === '#home') {
           e.preventDefault();
-          showPage(id);
+          scrollToSection('#');
+          closeMobileMenu();
+          return;
+        }
+        if (document.getElementById(href.slice(1))) {
+          e.preventDefault();
+          scrollToSection(href);
           closeMobileMenu();
         }
       });
     });
 
-    const initial = (location.hash || '#home').replace('#', '');
-    showPage(pages.includes(initial) ? initial : 'home');
+    const sections = ['home', 'services', 'published', 'about', 'contact'];
+    const navLinks = document.querySelectorAll('[data-nav]');
+    function updateActiveNav() {
+      const scrollY = window.scrollY + 120;
+      let current = 'home';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollY) current = id;
+      }
+      navLinks.forEach(link => {
+        const href = (link.getAttribute('href') || '').replace('#', '');
+        link.classList.toggle('active', href === current);
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    if (location.hash && location.hash !== '#home') {
+      requestAnimationFrame(() => scrollToSection(location.hash));
+    }
 
     const themeToggle = document.getElementById('themeToggle');
     if (themeToggle) {
