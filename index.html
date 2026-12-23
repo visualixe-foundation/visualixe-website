@@ -36,10 +36,26 @@
     .nav-link { transition: all 0.2s ease; }
     .nav-link.active { background: rgba(63, 63, 70, 0.9); color: #fff; }
     .nav-link:not(.active):hover { background: rgba(39, 39, 42, 0.8); color: #fff; }
-    .page { display: none; min-height: 100vh; padding-top: 5.5rem; animation: pageIn 0.28s ease; }
-    .page.page-active { display: block; }
-    .page-related { display: none; padding-top: 1rem; animation: pageIn 0.28s ease; }
-    .page-related.page-active { display: block; }
+    .page,
+    .page-related {
+      display: none !important;
+      min-height: 100vh;
+      padding-top: 5.5rem;
+    }
+    .page.page-active {
+      display: block !important;
+      animation: pageIn 0.28s ease;
+    }
+    #home.page.page-active {
+      display: flex !important;
+      align-items: center;
+    }
+    .page-related.page-active {
+      display: block !important;
+      min-height: auto;
+      padding-top: 1rem;
+      animation: pageIn 0.28s ease;
+    }
     @keyframes pageIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -99,7 +115,7 @@
       </div>
     </div>
   </header>
-  <section id="home" class="page page-active hero-bg flex items-center">
+  <section id="home" class="page page-active hero-bg">
     <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center py-16">
       <div class="space-y-8">
         <h1 class="text-5xl md:text-7xl font-bold leading-tight" data-i18n-html="hero_title">Apps & Websites<br>that solve <span class="text-[#5B8DEF]">real problems</span></h1>
