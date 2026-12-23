@@ -24,6 +24,8 @@
   <style>
     .hero-bg { background: linear-gradient(135deg, #0a1628 0%, #1034A6 120%); }
     .logo-glow { filter: drop-shadow(0 0 15px rgba(16, 52, 166, 0.7)); }
+    .hero-logo { mix-blend-mode: multiply; border-radius: 1.25rem; }
+    body { padding-bottom: 4.5rem; }
     .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5); }
     .nav-pill {
@@ -47,7 +49,7 @@
         <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-zinc-800 ring-1 ring-white/10 flex items-center justify-center shrink-0">
           <img src="visualixe.png" alt="Visualixe" class="w-full h-full object-cover logo-glow" width="36" height="36">
         </div>
-        <span class="font-semibold text-sm sm:text-base tracking-tight hidden xs:inline sm:inline">Visualixe</span>
+        <span class="font-semibold text-sm sm:text-base tracking-tight">Visualixe</span>
       </a>
       <div class="hidden md:flex items-center gap-0.5">
         <a href="#home" data-nav class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-zinc-400" data-i18n="nav_home">Home</a>
@@ -104,7 +106,7 @@
         </div>
       </div>
       <div class="flex justify-center">
-        <img src="visualixe.png" alt="Visualixe" class="w-full max-w-md logo-glow" width="400" height="400">
+        <img src="visualixe.png" alt="Visualixe" class="hero-logo w-full max-w-[280px] sm:max-w-md logo-glow object-contain" width="400" height="400">
       </div>
     </div>
   </section>
@@ -195,9 +197,9 @@
       <p>Think. Create. Innovate.</p>
     </div>
   </footer>
-  <button id="installBtn" type="button" class="hidden fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-zinc-900 font-medium text-sm shadow-lg shadow-black/30 hover:scale-105 active:scale-95 transition-transform" aria-label="Install app">
+  <button id="installBtn" type="button" class="hidden fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-white text-zinc-900 font-medium text-sm shadow-lg shadow-black/30 hover:scale-105 active:scale-95 transition-transform" aria-label="Install app">
     <i class="fas fa-download text-xs" aria-hidden="true"></i>
-    Install
+    <span class="hidden sm:inline">Install</span>
   </button>
   <script>
     const btn = document.getElementById('mobileMenuBtn');
